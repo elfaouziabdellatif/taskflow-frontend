@@ -73,6 +73,13 @@ const TasksPage: React.FC = () => {
     if (editing?._id === id) setEditing(null);
   };
 
+  const resetFilters = () => {
+    setQ('');
+    setStatus('all');
+    setSort('deadline-asc');
+    setRange('all');
+  };
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
@@ -119,6 +126,15 @@ const TasksPage: React.FC = () => {
 
         {loading ? (
           <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm text-slate-500">Loading tasks…</div>
+        ) : filtered.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-slate-300 bg-white p-10 text-center">
+            <div className="mx-auto mb-2 h-10 w-10 select-none">🔎</div>
+            <h3 className="text-base font-semibold text-slate-800">No results</h3>
+            <p className="mt-1 text-sm text-slate-600">No tasks match your current filters.</p>
+            <div className="mt-4 flex items-center justify-center gap-2">
+              <button onClick={resetFilters} className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700 shadow hover:bg-slate-50">Reset filters</button>
+            </div>
+          </div>
         ) : (
           <TaskList tasks={filtered} onEdit={setEditing} onDelete={(id) => setConfirmingDelete(tasks.find(t => t._id === id) ?? null)} onView={setViewing} />
         )}
